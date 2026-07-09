@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Encho T. Nguyen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Encho T. Nguyen
+-/
+
 import SystemsAndControl.DiscreteLinearTimeInvariant.Solution
 import SystemsAndControl.Machinery.MatrixPowGelfand
 import SystemsAndControl.Machinery.MatrixSpectralTheory

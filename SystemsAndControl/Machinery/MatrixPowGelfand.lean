@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Encho T. Nguyen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Encho T. Nguyen
+-/
+
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 
@@ -98,7 +104,7 @@ lemma exists_finite_nonneg_const_gt_spectralRadius_lt_finite_bound
   -- r' : ℝ≥0∞
   -- hAr' : spectralRadius ℂ A < r'
   -- hr'r : r' < r
-  have hr'0 : r' ≥ 0 := zero_le r'
+  have hr'0 : r' ≥ 0 := zero_le
   -- hr'0 : r' ≥ 0
   have hr'_fin : r' ≠ ∞ := ne_of_lt (lt_trans hr'r (Ne.lt_top hr))
   -- hr'_fin : r' ≠ ∞
@@ -121,7 +127,7 @@ theorem matrix_pow_enorm_tendsto_zero_if_spectralRadius_lt_one
   · -- ⊢ Tendsto ?h atTop (nhds 0)
     exact ENNReal.tendsto_pow_atTop_nhds_zero_iff.mpr hr
   · -- ⊢ ∀ᶠ (b : ℕ) in atTop, 0 ≤ ‖A ^ b‖ₑ
-    exact Eventually.of_forall (fun k => zero_le ‖A ^ k‖ₑ)
+    exact Eventually.of_forall (fun k => zero_le)
   · -- ⊢ ∀ᶠ (b : ℕ) in atTop, ‖A ^ b‖ₑ ≤ r ^ b
     exact matrix_pow_enorm_eventually_le_spectralRadius_bound_pow hAr
 

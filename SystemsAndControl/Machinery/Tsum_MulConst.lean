@@ -1,5 +1,12 @@
+/-
+Copyright (c) 2026 Encho T. Nguyen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Encho T. Nguyen
+-/
+
 import Mathlib.LinearAlgebra.Matrix.DotProduct
 import Mathlib.Topology.Algebra.InfiniteSum.Ring
+import Mathlib.Topology.Instances.Matrix
 
 /-!
 # Multiplication of Infinite Sums by a Constant Vector or Matrix
@@ -50,11 +57,6 @@ variable {R' : Type*} [NonUnitalNonAssocSemiring R'] [TopologicalSpace R']
 -- Dimensions of matrices and vectors; Summation index
 variable {n : Type*} [Fintype n]
 variable {ι m : Type*}
-
--- By definition, Matrix m n R = (m → n → R).
-instance
-    {m n R : Type*} [TopologicalSpace R] :
-    TopologicalSpace (Matrix m n R) := inferInstanceAs (TopologicalSpace (m → n → R))
 
 -- Summability
 

@@ -1,3 +1,9 @@
+/-
+Copyright (c) 2026 Encho T. Nguyen. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Encho T. Nguyen
+-/
+
 import Mathlib.Analysis.Matrix.Normed
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
@@ -161,7 +167,7 @@ theorem eigenvalue_norm_lt_one_if_matrix_pow_tendsto_zero
     · -- ⊢ ∀ (t : ℕ), ‖A ^ t *ᵥ v‖ ≤ ?hz.g t
       exact fun k => linfty_opNorm_mulVec (A ^ k) v
     · -- ⊢ Tendsto (fun k ↦ ‖A ^ k‖ * ‖v‖) atTop (nhds 0)
-      rw [tendsto_zero_iff_norm_tendsto_zero] at hA
+      apply tendsto_zero_iff_norm_tendsto_zero.mp at hA
       -- hA : Tendsto (fun k ↦ ‖A ^ k‖) atTop (nhds 0)
       apply Tendsto.mul_const ‖v‖ at hA
       -- hA : Tendsto (fun k ↦ ‖A ^ k‖ * ‖v‖) atTop (nhds (0 * ‖v‖))
